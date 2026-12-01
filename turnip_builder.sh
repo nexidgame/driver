@@ -657,7 +657,7 @@ package_zip(){
 	cat <<EOF >"$libdir/meta.json"
 {
   "schemaVersion": 1,
-  "name": "$DRIVER_NAME v$BUILD_VERSION$suffix",
+  "name": "$DRIVER_NAME v${BUILD_VERSION%.0}$suffix",
   "description": "$DRIVER_DESCRIPTION$label",
   "author": "$DRIVER_AUTHOR",
   "packageVersion": "1",

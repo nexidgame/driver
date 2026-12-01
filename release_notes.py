@@ -246,7 +246,8 @@ def main():
     add("")
 
     # Changes: manual notes first, then the notes file, then the default line.
-    add(f"## Changes in v{version}")
+    shown_version = re.sub(r"\.0$", "", version)
+    add(f"## Changes in v{shown_version}")
     changes = [c.strip() for c in os.environ.get("CHANGES", "").split(";") if c.strip()]
     for c in changes:
         add(f"- {c}")
