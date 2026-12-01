@@ -1,4 +1,4 @@
-# Turnip Adreno 710 — build main / sw / win
+# Turnip NEX (Adreno 710) — build main / sw / win
 
 Repo ini membuild driver Vulkan **Turnip** (Mesa) untuk Adreno 710 dalam **tiga varian** sekaligus
 dari satu branch. Patch dan skrip build berasal dari
@@ -6,9 +6,9 @@ dari satu branch. Patch dan skrip build berasal dari
 
 | Varian | File hasil | Isi patch | Untuk |
 |---|---|---|---|
-| **main** (base) | `Turnip-710-720-722-vX.zip` | `patches/` (hanya patch 01) | Umum |
-| **sw** | `...-vX-sw.zip` | base + `patches/variants/sw/` | Emulator Switch (Yuzu/Eden) |
-| **win** | `...-vX-win.zip` | base + `patches/variants/win/` | Winlator |
+| **main** (base) | `turnip_nex_v1.zip` | `patches/` (hanya patch 01) | Umum |
+| **sw** | `turnip_nex_v1_sw.zip` | base + `patches/variants/sw/` | Emulator Switch (Yuzu/Eden) |
+| **win** | `turnip_nex_v1_win.zip` | base + `patches/variants/win/` | Winlator |
 
 Urutan penerapan sama dengan branch aslinya: patch 01 dulu, lalu patch varian berurutan nomor.
 
@@ -24,6 +24,8 @@ Urutan penerapan sama dengan branch aslinya: patch 01 dulu, lalu patch varian be
    - `release`: dicentang
 4. Ambil zip dari tab **Releases** (atau **Artifacts**). Jangan diekstrak; pasang lewat menu
    GPU Driver di emulator.
+   Nama file: `turnip_nex_v1.zip`, `turnip_nex_v1_sw.zip`, `turnip_nex_v1_win.zip`,
+   dan `..._glibc.tzst` untuk Winlator glibc (versi 1.0 jadi `v1`, 1.1 jadi `v1_1`).
 
 ## Patch yang tidak cocok
 

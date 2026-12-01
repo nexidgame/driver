@@ -94,10 +94,15 @@ platform_sdkver="36"
 ZINK_SYSTEM_LIBS="${ZINK_SYSTEM_LIBS-libc.so libm.so libdl.so liblog.so libz.so libsync.so libnativewindow.so libhardware.so}"
 
 # meta.json fields
-DRIVER_NAME="${DRIVER_NAME:-710 720 & 722}"
-DRIVER_DESCRIPTION="${DRIVER_DESCRIPTION:-Turnip driver for Adreno 710/720/722}"
+DRIVER_NAME="${DRIVER_NAME:-Turnip NEX}"
+DRIVER_DESCRIPTION="${DRIVER_DESCRIPTION:-Turnip NEX driver for Adreno 710}"
 DRIVER_AUTHOR="${DRIVER_AUTHOR:-vauzi}"
-ZIP_PREFIX="${ZIP_PREFIX:-Turnip-710-720-722}"
+ZIP_PREFIX="${ZIP_PREFIX:-turnip_nex}"
+
+# File names are lower case with underscores: turnip_nex_v1.zip,
+# turnip_nex_v1_sw.zip, turnip_nex_v1_sw_glibc.tzst. The version drops a
+# trailing ".0" (1.0 -> v1, 1.1 -> v1_1, 2.0 -> v2) and dots become "_".
+file_version(){ echo "$BUILD_VERSION" | sed -E 's/\.0$//; s/\./_/g'; }
 
 info(){ echo -e "${green}$*${nocolor}"; }
 warn(){
@@ -644,7 +649,7 @@ EOF
 package_zip(){
 	local variant="$1" suffix="$2" label="$3"
 	local libdir="$installdir/lib"
-	local zipname="$ZIP_PREFIX-v$BUILD_VERSION$suffix.zip"
+	local zipname="${ZIP_PREFIX}_v$(file_version)${suffix//-/_}.zip"
 
 	# meta.json shows "Mesa 26.3.0", not "26.3.0-devel".
 	local mesa_short="${MESA_VERSION%%-*}"
@@ -717,7 +722,7 @@ package_tzst(){
 	local variant="$1" suffix="$2"
 	local lib="$installdir/lib/libvulkan_freedreno.so"
 	local pkg="$workdir/pkg-glibc-$variant"
-	local name="$ZIP_PREFIX-v$BUILD_VERSION$suffix-glibc.tzst"
+	local name="${ZIP_PREFIX}_v$(file_version)${suffix//-/_}_glibc.tzst"
 
 	rm -rf "$pkg"
 	mkdir -p "$pkg/usr/lib" "$pkg/usr/share/vulkan/icd.d"

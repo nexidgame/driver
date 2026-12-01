@@ -214,15 +214,20 @@ def main():
     glibc = read_env_file(OUT_DIR / "glibc-info.env") if (OUT_DIR / "glibc-info.env").exists() else {}
     ndk = android.get("NDK_VERSION", "").replace("android-ndk-", "")
 
-    # File name: <prefix>-v<version>[-<variant>][-glibc].zip|.tzst
+    # File name: <prefix>_v<version>[_<variant>][_glibc].zip|.tzst
+    # (version: trailing ".0" dropped, dots as "_": 1.0 -> v1, 1.1 -> v1_1)
+    ver_tag = re.sub(r"\.", "_", re.sub(r"\.0$", "", version))
+    variant_dirs = {d.name.replace("-", "_"): d.name
+                    for d in (PATCH_DIR / "variants").glob("*") if d.is_dir()}
     files = list(OUT_DIR.glob("*.zip")) + list(OUT_DIR.glob("*.tzst"))
     kind_of = {}
     for f in files:
-        rest = f.stem.rsplit(f"v{version}", 1)[-1].lstrip("-")
+        rest = f.stem.rsplit(f"_v{ver_tag}", 1)[-1].strip("_")
         target = "android"
         if f.suffix == ".tzst":
             target = "glibc"
-            rest = rest[:-len("glibc")].rstrip("-") if rest.endswith("glibc") else rest
+            rest = rest[:-len("glibc")].rstrip("_") if rest.endswith("glibc") else rest
+        rest = variant_dirs.get(rest, rest)
         kind_of[f] = (rest or "base", target)
     # Android first, then glibc; standard build before variants.
     files.sort(key=lambda f: (kind_of[f][1] != "android", kind_of[f][0] != "base", f.name))
