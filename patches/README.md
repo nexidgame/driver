@@ -21,7 +21,7 @@ patches/
     base/      variant.conf                      -> turnip-v27.0.0-devel-v1.zip
     win/       variant.conf  default_env.conf    -> ...-win.zip
     sw/        variant.conf  default_env.conf    -> ...-sw.zip
-    sw-legacy/ variant.conf  default_env.conf    -> ...-sw-legacy.zip (+ 2 own patch files)
+    sw-legacy/ variant.conf  default_env.conf    -> ...-sw-legacy.zip (+ 1 own patch file)
     vita/      variant.conf  default_env.conf    -> ...-vita.zip
     unified/   variant.conf  default_env.conf    -> ...-unified.zip
   glibc/       patches for the Winlator glibc build only
@@ -38,7 +38,7 @@ patches/
 | `base` | everything, plain | only `01` (gralloc UBWC fix) |
 | `win` | Winlator, DXVK, VKD3D-Proton | pool minus Switch / Vita3K patches |
 | `sw` | Nintendo Switch emulators (Eden etc.) | pool minus DXVK / Vita3K patches |
-| `sw-legacy` | Switch, older patch set | like `sw`, with the earlier `08` and `37` and no `65` |
+| `sw-legacy` | Switch, older patch set | like `sw`, with the earlier `37` and no `65` |
 | `vita` | Vita3K | pool minus DXVK patches |
 | `unified` | one zip for all of the above | the whole pool |
 
@@ -55,7 +55,7 @@ SKIP=31 33 36 37 52 53 54 70 72                          # pool patches this var
 - `ONLY=01` is the opposite: use only these patches (that is how `base` stays plain).
 - A patch is named by its number: `31` matches `31-tu-z-lrz-rescue.py`.
 - A patch file in the variant folder with the **same name** as a pool patch
-  replaces it, at the same place in the order (`sw-legacy` does this for `08` and `37`).
+  replaces it, at the same place in the order (`sw-legacy` does this for `37`).
 - A patch file with a new name (`variants/win/99-extra.py`) is applied after the pool.
 
 ## default_env.conf (per variant)
